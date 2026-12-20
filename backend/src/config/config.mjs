@@ -14,7 +14,7 @@ import * as shared from './shared.mjs'
 // Amplify > the app > App settings > General > App ID (looks like d1a2b3c4d5e6f).
 // Amplify serves each branch at https://<branch>.<appId>.amplifyapp.com,
 // which is the only origin CORS lets call the deployed backend.
-const amplifyAppId = ''
+const amplifyAppId = 'dy17k28mhrhbu'
 const amplifyOrigin = (branch) => (amplifyAppId ? `https://${branch}.${amplifyAppId}.amplifyapp.com` : '')
 
 export const environments = {

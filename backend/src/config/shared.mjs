@@ -11,8 +11,8 @@
 // backend answers 503.
 const cognito = {
   region: 'us-east-1',
-  userPoolId: '',
-  clientId: '',
+  userPoolId: 'us-east-1_JJmTiqHmF',
+  clientId: '2t735c2547ja2a35d38p2jbjfk',
 }
 
 export const local = { cognito }
