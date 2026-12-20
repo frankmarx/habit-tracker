@@ -1,0 +1,11 @@
+/* StreakCount.jsx */
+
+.streak-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.streak-count__icon {
+  color: var(--color-done-deep);
+}

@@ -21,7 +21,7 @@ from Safari, so a Safari sign-in doesn't carry over.
 | Name, colors, full screen (`display: standalone`), icons | `public/manifest.webmanifest` |
 | iPhone icon (180 px, square; iOS rounds it) and full-screen meta tags | `index.html`, `public/apple-touch-icon.png` |
 | Room for the notch and home bar | `viewport-fit=cover` in `index.html`; `env(safe-area-inset-*)` padding in `AppShell.css`, `Modal.css`, `Toast.css` |
-| Light and dark | `prefers-color-scheme` in `src/styles/base.css`, two `theme-color` tags |
+| Light mode only | `color-scheme: light` in `src/styles/base.css`, one `theme-color` tag |
 | Fresh data on reopen | `src/hooks/useBackendData.js` reloads when the app comes back to the foreground |
 
 - There's no service worker, so the app needs a connection; nothing stale
@@ -29,6 +29,8 @@ from Safari, so a Safari sign-in doesn't carry over.
   picks them up.
 - The completion buzz uses `navigator.vibrate` on Android and a hidden
   switch toggle on iPhone (iOS 18+); see `src/rewards/haptics.js`.
-- Changing the icon: replace the PNGs in `public/` (192, 512, maskable 512
-  with the mark inside the middle 80%, and the 180 px apple-touch-icon).
+- The icon is a white circular arrow on green (habits as a cycle), the
+  same mark as `src/components/layout/AppLogo.jsx` and `public/favicon.svg`.
+  Changing it: replace the PNGs in `public/` (192, 512, maskable 512 with
+  the mark inside the middle 80%, and the 180 px apple-touch-icon).
   Phones cache icons; remove and re-add the home screen app to see it.

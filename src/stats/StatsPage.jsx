@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import FormMessage from '../components/forms/FormMessage.jsx'
 import HabitStatsCard from './HabitStatsCard.jsx'
 import StatTile from './StatTile.jsx'
+import StreakCount from './StreakCount.jsx'
 import { useBackendData } from '../hooks/useBackendData.js'
 import { getStats } from './statsApi.js'
 import './StatsPage.css'
@@ -31,7 +32,7 @@ function StatsPage() {
         <>
           <div className="stat-tiles">
             <StatTile value={habits.length} label={habits.length === 1 ? 'Habit' : 'Habits'} />
-            <StatTile value={`🔥 ${bestNow.currentStreak}`} label={bestNow.title ? `Top streak · ${bestNow.title}` : 'Top streak'} />
+            <StatTile value={<StreakCount value={bestNow.currentStreak} />} label={bestNow.title ? `Top streak · ${bestNow.title}` : 'Top streak'} />
             <StatTile value={total} label="Check-ins" />
           </div>
           <div className="stats-list">

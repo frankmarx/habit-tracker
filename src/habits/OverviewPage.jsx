@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Plus } from 'lucide-react'
 import HabitCard from './HabitCard.jsx'
 import HabitFormModal from './HabitFormModal.jsx'
 import NoteModal from './NoteModal.jsx'
 import ProgressRing from './ProgressRing.jsx'
+import HabitIcon from './HabitIcon.jsx'
 import SegmentedControl from '../components/forms/SegmentedControl.jsx'
 import FormMessage from '../components/forms/FormMessage.jsx'
 import Toast from '../components/layout/Toast.jsx'
@@ -15,7 +17,7 @@ import './OverviewPage.css'
 const todayLabel = () => new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
 // / : every habit as a card, grouped by cycle, with a progress ring. Tap a
-// card for Done / Add note; the reward (burst, buzz, chime, toast with Undo,
+// card for Done / Add note; the reward (burst, buzz, toast with Undo,
 // confetti when everything is done) is in useCelebration.
 function OverviewPage() {
   const { habits, loading, error, complete, undo, save, remove } = useHabits()
@@ -62,9 +64,7 @@ function OverviewPage() {
 
       {habits.length === 0 && (
         <div className="empty">
-          <p className="empty__icon" aria-hidden="true">
-            🌱
-          </p>
+          <HabitIcon name="grow" size={64} className="empty__icon" />
           <h2>Start your first habit</h2>
           <p className="muted">Pick something small you want to do every day, week or month.</p>
         </div>
@@ -92,8 +92,8 @@ function OverviewPage() {
       ))}
 
       {tab === 'current' && !toast && (
-        <button type="button" className="fab" onClick={() => setEditing(null)}>
-          ＋ New habit
+        <button type="button" className="fab" aria-label="New habit" onClick={() => setEditing(null)}>
+          <Plus size={26} strokeWidth={2.4} />
         </button>
       )}
 

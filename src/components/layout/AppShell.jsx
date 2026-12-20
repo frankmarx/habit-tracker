@@ -1,49 +1,38 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { useAuth } from '../../auth/useAuth.js'
-import SoundToggle from '../../rewards/SoundToggle.jsx'
+import { Settings } from 'lucide-react'
+import AppLogo from './AppLogo.jsx'
+import SettingsModal from '../../settings/SettingsModal.jsx'
 import './AppShell.css'
 
-// The frame around every signed-in page: a top bar (app name, sound on/off,
-// sign out) and a bottom tab bar like a native app (Today, Stats). Pages
-// render in the middle through <Outlet />.
+// The frame around every signed-in page: one top bar with the logo, a
+// Today / Stats switch in the middle and a settings gear on the right.
+// Pages render below through <Outlet />.
 function AppShell() {
-  const { signOut } = useAuth()
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
     <div className="shell">
       <header className="shell__top">
-        <span className="shell__brand">
-          <span className="shell__logo" aria-hidden="true">
-            ✓
-          </span>
-          Habits
-        </span>
-        <div className="shell__actions">
-          <SoundToggle />
-          <button type="button" className="btn btn--plain btn--small" onClick={signOut}>
-            Sign out
-          </button>
-        </div>
+        <AppLogo size={30} />
+        <nav className="shell__switch" aria-label="Pages">
+          <NavLink to="/" end className="shell__switch-link">
+            Today
+          </NavLink>
+          <NavLink to="/stats" className="shell__switch-link">
+            Stats
+          </NavLink>
+        </nav>
+        <button type="button" className="icon-btn shell__settings" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
+          <Settings size={22} strokeWidth={2} />
+        </button>
       </header>
 
       <main className="shell__main">
         <Outlet />
       </main>
 
-      <nav className="shell__tabs" aria-label="Pages">
-        <NavLink to="/" end className="shell__tab">
-          <span className="shell__tab-icon" aria-hidden="true">
-            ◉
-          </span>
-          Today
-        </NavLink>
-        <NavLink to="/stats" className="shell__tab">
-          <span className="shell__tab-icon" aria-hidden="true">
-            ▥
-          </span>
-          Stats
-        </NavLink>
-      </nav>
+      {settingsOpen && <SettingsModal onClose={() => setSettingsOpen(false)} />}
     </div>
   )
 }

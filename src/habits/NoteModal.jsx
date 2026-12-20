@@ -20,7 +20,7 @@ function NoteModal({ habit, onSubmit, onClose }) {
   }
 
   return (
-    <Modal title={`${habit.icon} ${habit.title}`} onClose={onClose}>
+    <Modal title={habit.title} onClose={onClose}>
       <form className="stack" onSubmit={handleSubmit}>
         <TextField
           id="habit-note"

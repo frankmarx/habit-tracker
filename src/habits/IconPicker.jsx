@@ -1,8 +1,9 @@
 import { ICONS } from '../../backend/src/habits/habitOptions.mjs'
+import HabitIcon from './HabitIcon.jsx'
 import './IconPicker.css'
 
-// Grid of emoji to pick a habit's icon from (the list is in habitOptions.mjs,
-// which the backend checks against too).
+// Grid of icons to pick a habit's icon from (names in habitOptions.mjs,
+// which the backend checks against too; looks in habitIcons.js).
 function IconPicker({ value, onChange }) {
   return (
     <div className="field">
@@ -10,16 +11,17 @@ function IconPicker({ value, onChange }) {
         Icon
       </span>
       <div className="icon-picker" role="radiogroup" aria-labelledby="icon-picker-label">
-        {ICONS.map((icon) => (
+        {ICONS.map((name) => (
           <button
-            key={icon}
+            key={name}
             type="button"
             role="radio"
-            aria-checked={value === icon}
-            className={`icon-picker__option${value === icon ? ' icon-picker__option--on' : ''}`}
-            onClick={() => onChange(icon)}
+            aria-checked={value === name}
+            aria-label={name.replace('-', ' ')}
+            className={`icon-picker__option${value === name ? ' icon-picker__option--on' : ''}`}
+            onClick={() => onChange(name)}
           >
-            {icon}
+            <HabitIcon name={name} size={36} />
           </button>
         ))}
       </div>

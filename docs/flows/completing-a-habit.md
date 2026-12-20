@@ -12,9 +12,9 @@ From a tap on a card to a saved check-in, and how "today", "this week" and
    flips it back. Paused and archived cards open the edit popup instead.
 2. **Done** or **Add note → Mark complete** (`NoteModal.jsx`). Inside the
    tap, before anything is sent, `useCelebration.js` plays the reward
-   (`src/rewards/celebrate.js`): a buzz, a chime, a burst of dots around
+   (`src/rewards/celebrate.js`): a buzz, a burst of dots around
    the card, and a toast with **Undo**. A streak milestone (3, 7, 14, 30…)
-   gets a bigger chime and a "🔥 7 days in a row!" toast; finishing the
+   gets a stronger buzz and a "7 days in a row!" toast; finishing the
    last active habit gets confetti and "All done! 🎉".
 3. **Saved.** `useHabits.js` turns the card green at once and calls
    `PUT /habits/:id/done` (with `{ note }` if there is one). If the backend

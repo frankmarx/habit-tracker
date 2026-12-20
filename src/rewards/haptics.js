@@ -27,6 +27,6 @@ export function tapHaptic(pattern = 12) {
   try {
     iosSwitch().click()
   } catch {
-    // No haptics here; the animation and sound still play.
+    // No haptics here; the animation still plays.
   }
 }

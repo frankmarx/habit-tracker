@@ -93,10 +93,19 @@ It should end with `1 applied, 0 pending`.
 2. Build settings: Amplify detects Vite (build `npm run build`, output
    `dist`). Leave everything else, no environment variables. **Next** >
    **Save and deploy**.
-3. App > **Hosting** > **Rewrites and redirects** > **Manage redirects** >
-   add: source
-   `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|ttf|xml|webp|avif|webmanifest)$)([^.]+$)/>`,
-   target `/index.html`, type **200 (Rewrite)**. **Save**.
+3. App > **Hosting** > **Rewrites and redirects** > **Manage redirects**
+   (JSON editor). Replace everything with this and **Save** (the backslash
+   is doubled because it's JSON):
+
+   ```json
+   [
+     {
+       "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|ttf|xml|webp|avif|webmanifest)$)([^.]+$)/>",
+       "status": "200",
+       "target": "/index.html"
+     }
+   ]
+   ```
 4. App > **App settings** > **General settings**: copy the **App ID**
    (like `d1a2b3c4d5e6f`). Your app's URL is
    `https://main.<App ID>.amplifyapp.com`.

@@ -1,5 +1,5 @@
 import Burst from '../rewards/Burst.jsx'
-import { streakLabel } from '../rewards/milestones.js'
+import HabitIcon from './HabitIcon.jsx'
 import './HabitCard.css'
 
 // One habit on the overview. Tapping an active card flips it over to two
@@ -32,27 +32,14 @@ function HabitCard({ habit, revealed, burstKey, onReveal, onComplete, onAddNote,
           tabIndex={revealed ? -1 : 0}
           onClick={() => (active ? onReveal(habit.id) : onEdit(habit))}
         >
-          <span className="habit-card__icon" key={done ? 'done' : 'todo'}>
-            {habit.icon}
-          </span>
+          <HabitIcon name={habit.icon} onDone={done} className="habit-card__icon" key={done ? 'done' : 'todo'} />
           <span className="habit-card__title">{habit.title}</span>
-          <span className="habit-card__meta">
-            {!active && <span className="habit-card__status">{status === 'paused' ? 'Paused' : 'Archived'}</span>}
-            {active && period.streak > 0 && (
-              <span className="habit-card__streak" key={period.streak} title={`Streak: ${streakLabel(period.streak, habit.cycle)}`}>
-                🔥 {period.streak}
-              </span>
-            )}
-            {done && period.note && (
-              <span className="habit-card__note-mark" title="Has a note">
-                📝
-              </span>
-            )}
-          </span>
+          {!active && <span className="habit-card__status">{status === 'paused' ? 'Paused' : 'Archived'}</span>}
+          {done && period.note && <span className="habit-card__note-mark">Note added</span>}
           {done && (
             <svg key={burstKey ?? 'static'} className="habit-card__check" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="11" />
-              <path d="M7 12.5l3.2 3.2L17 9" />
+              <circle cx="12" cy="12" r="10.8" />
+              <path d="M7.5 12.5l3 3L16.5 9" />
             </svg>
           )}
         </button>

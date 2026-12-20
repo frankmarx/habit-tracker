@@ -58,16 +58,6 @@
   gap: 12px;
 }
 
-.stats-card__icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: var(--color-fill);
-  font-size: 1.4rem;
-}
-
 .stats-card__title {
   font-size: 1.05rem;
 }

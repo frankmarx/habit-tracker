@@ -40,7 +40,7 @@
 <div class="flow">
   <div class="step app"><div class="who">App</div><div class="what"><b>Tap card → it flips</b><span>Done · Add note (HabitCard.jsx)</span></div></div>
   <div class="arrow">↓</div>
-  <div class="step app"><div class="who">App</div><div class="what"><b>Reward, inside the tap</b><span>buzz · chime · burst · toast with Undo · confetti if all done (useCelebration.js, rewards/)</span></div></div>
+  <div class="step app"><div class="who">App</div><div class="what"><b>Reward, inside the tap</b><span>buzz · burst · toast with Undo · confetti if all done (useCelebration.js, rewards/)</span></div></div>
   <div class="arrow">↓</div>
   <div class="step app"><div class="who">App</div><div class="what"><b>Card turns green at once</b><span>PUT /habits/:id/done { note? } + Authorization + X-Timezone (useHabits.js)</span></div></div>
   <div class="arrow">↓</div>
@@ -50,7 +50,7 @@
   <div class="arrow">↓</div>
   <div class="step db"><div class="who">Neon</div><div class="what"><b>Insert habit_events row</b><span>unique (habit_id, period_start): a second tap adds nothing (habits/completions.mjs)</span></div></div>
   <div class="arrow">↓</div>
-  <div class="step app"><div class="who">App</div><div class="what"><b>Card shows saved state + streak</b><span>on error: card goes back, message shows</span></div></div>
+  <div class="step app"><div class="who">App</div><div class="what"><b>Card shows saved state</b><span>on error: card goes back, message shows</span></div></div>
 </div>
 
 <h2>Period start by cycle</h2>

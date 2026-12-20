@@ -7,17 +7,17 @@
 }
 
 .icon-picker__option {
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
+  padding: 0;
   border: 2px solid transparent;
-  border-radius: 12px;
-  background: var(--color-fill);
-  font-size: 1.3rem;
-  line-height: 1;
+  border-radius: 50%;
+  background: transparent;
   transition: transform 0.12s, border-color 0.15s;
 }
 
 .icon-picker__option--on {
   border-color: var(--color-accent);
-  background: var(--color-surface);
   transform: scale(1.08);
 }

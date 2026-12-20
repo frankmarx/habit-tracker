@@ -27,7 +27,8 @@ is how docs and code drift apart.
 
 ## New habit option (cycle, status, icon)
 
-1. `backend/src/habits/habitOptions.mjs` (the app picks it up).
+1. `backend/src/habits/habitOptions.mjs` (the app picks it up). A new icon
+   also needs its line icon and color in `src/habits/habitIcons.js`.
 2. A new cycle or status is also a Postgres enum value: schema change
    above. A new cycle also needs `periodOf` and `shiftPeriod` in
    `backend/src/habits/periods.mjs`, `HISTORY_LENGTH` in
