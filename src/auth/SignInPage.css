@@ -1,0 +1,36 @@
+/* SignInPage.jsx */
+
+.sign-in {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.sign-in__card {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sign-in__logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-done), var(--color-done-deep));
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-done) 35%, transparent);
+}
+
+.sign-in__title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+}

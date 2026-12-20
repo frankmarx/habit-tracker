@@ -1,0 +1,215 @@
+/* App-wide tokens, reset and shared pieces (buttons, fields, layout
+   helpers). Loads first (main.jsx); component styles sit next to their
+   component. Light and dark follow the phone's setting. */
+
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --radius: 14px;
+  --radius-card: 20px;
+
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-fill: #eceef2;
+  --color-border: rgb(0 0 0 / 6%);
+  --color-text: #15171c;
+  --color-muted: #6b7180;
+  --color-accent: #4f46e5;
+  --color-done: #22c55e;
+  --color-done-deep: #16a34a;
+  --color-danger: #e5484d;
+  --color-toast: #1c1f26;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 4%), 0 6px 16px rgb(0 0 0 / 5%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0e0f13;
+    --color-surface: #1a1c22;
+    --color-fill: #262932;
+    --color-border: rgb(255 255 255 / 7%);
+    --color-text: #f2f3f6;
+    --color-muted: #9198a8;
+    --color-accent: #7c74ff;
+    --color-done: #22c55e;
+    --color-done-deep: #15803d;
+    --color-toast: #2b2f3a;
+    --shadow-card: none;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* Layout helpers */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.page-title {
+  margin: 8px 0 18px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.page-message {
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  transition: transform 0.12s, opacity 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--small {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 0.85rem;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn--done {
+  background: var(--color-done);
+  color: #fff;
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn--plain {
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.btn--danger-text {
+  color: var(--color-danger);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+/* Form fields (components/forms/) */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.field__input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-fill);
+  color: var(--color-text);
+  /* 16px keeps iPhone Safari from zooming in on focus. */
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.field__input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+}
+
+.field__hint {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.form-message {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.form-message--error {
+  color: var(--color-danger);
+}

@@ -1,0 +1,62 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Habit Tracker backend (one Lambda behind a Function URL)
+
+# Deploy from backend/:  make deploy-dev  or  make deploy-prod
+# (sam build && sam deploy --config-env dev|prod; settings in samconfig.toml).
+# Non-secret settings live in src/config/config.mjs; DB_URL in Secrets
+# Manager. The function's name picks its config block (config.mjs), so
+# FunctionName must stay habit-tracker-<Stage>.
+
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues: [dev, prod]
+    Description: dev = Amplify development branch + Neon development; prod = main + Neon production
+  SecretName:
+    Type: String
+    Description: Secrets Manager secret with DB_URL. Must match secretId in src/config/config.mjs.
+
+Resources:
+  BackendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub habit-tracker-${Stage}
+      CodeUri: .
+      Handler: src/lambda.handler
+      Runtime: nodejs26.x
+      Architectures: [arm64]
+      MemorySize: 256
+      Timeout: 10
+      LoggingConfig:
+        LogGroup: !Ref BackendLogGroup
+      # No Cors block on purpose: src/router.mjs owns CORS headers, and a
+      # second set from Lambda makes browsers reject the response.
+      FunctionUrlConfig:
+        AuthType: NONE
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Sub arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${SecretName}-*
+
+  # Function URLs created since October 2025 also need lambda:InvokeFunction
+  # for public callers (SAM adds the lambda:InvokeFunctionUrl half).
+  BackendFunctionUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref BackendFunction
+      Action: lambda:InvokeFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+  BackendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/habit-tracker-${Stage}
+      RetentionInDays: 30
+
+Outputs:
+  FunctionUrl:
+    Description: Backend base URL. Put it in src/config/appConfig.js (backendUrl for this stage, no trailing slash).
+    Value: !GetAtt BackendFunctionUrl.FunctionUrl

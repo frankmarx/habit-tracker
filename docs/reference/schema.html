@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Database schema</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f5f7, #0e0f13);
+    --card: light-dark(#fff, #1a1c22);
+    --text: light-dark(#15171c, #f2f3f6);
+    --muted: light-dark(#6b7180, #9198a8);
+    --line: light-dark(#b9bfcb, #4a4f5c);
+    --head: light-dark(#4f46e5, #7c74ff);
+  }
+  body { margin: 0; padding: 32px 20px; background: var(--bg); color: var(--text); font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  p.sub { margin: 0 0 20px; color: var(--muted); }
+  svg { width: 100%; max-width: 900px; height: auto; }
+  .t rect.box { fill: var(--card); stroke: var(--line); }
+  .t rect.top { fill: var(--head); }
+  .t text.name { fill: #fff; font-weight: 700; }
+  .t text.col { fill: var(--text); }
+  .t text.type { fill: var(--muted); }
+  path.edge { fill: none; stroke: var(--line); stroke-width: 2; }
+</style>
+</head>
+<body>
+<h1>Database schema</h1>
+<p class="sub">Doc: schema.md. Built from the data in the script below.</p>
+<svg id="diagram" viewBox="0 0 900 330" role="img" aria-label="users, habits and habit_events tables"></svg>
+<script>
+  const tables = [
+    { name: 'users', x: 20, cols: [['id', 'uuid PK'], ['cognito_sub', 'text unique'], ['email', 'text'], ['name', 'text'], ['timezone', 'text'], ['created_at', 'timestamptz'], ['updated_at', 'timestamptz']] },
+    { name: 'habits', x: 320, cols: [['id', 'uuid PK'], ['user_id', 'uuid FK'], ['title', 'text'], ['description', 'text'], ['icon', 'text'], ['cycle', 'habit_cycle'], ['status', 'habit_status'], ['created_at', 'timestamptz'], ['updated_at', 'timestamptz']] },
+    { name: 'habit_events', x: 620, cols: [['id', 'uuid PK'], ['habit_id', 'uuid FK'], ['period_start', 'date'], ['completed_at', 'timestamptz'], ['note', 'text']] },
+  ]
+  const edges = [['habits', 'user_id', 'users', 'id'], ['habit_events', 'habit_id', 'habits', 'id']]
+  const W = 260, ROW = 26, TOP = 34, Y = 20
+  const svg = document.getElementById('diagram')
+  const ns = 'http://www.w3.org/2000/svg'
+  const el = (tag, attrs, text) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; return n }
+  const rowY = (t, col) => Y + TOP + ROW * t.cols.findIndex((c) => c[0] === col) + ROW / 2
+  for (const [from, fcol, to, tcol] of edges) {
+    const a = tables.find((t) => t.name === from), b = tables.find((t) => t.name === to)
+    const x1 = a.x, y1 = rowY(a, fcol), x2 = b.x + W, y2 = rowY(b, tcol)
+    svg.append(el('path', { class: 'edge', d: `M${x1},${y1} C${x1 - 30},${y1} ${x2 + 30},${y2} ${x2},${y2}` }))
+  }
+  for (const t of tables) {
+    const g = el('g', { class: 't' })
+    const h = TOP + ROW * t.cols.length
+    g.append(el('rect', { class: 'box', x: t.x, y: Y, width: W, height: h, rx: 10 }))
+    g.append(el('rect', { class: 'top', x: t.x, y: Y, width: W, height: TOP, rx: 10 }))
+    g.append(el('text', { class: 'name', x: t.x + 12, y: Y + 22 }, t.name))
+    t.cols.forEach(([c, type], i) => {
+      const y = Y + TOP + ROW * i + 17
+      g.append(el('text', { class: 'col', x: t.x + 12, y }, c))
+      g.append(el('text', { class: 'type', x: t.x + W - 12, y, 'text-anchor': 'end' }, type))
+    })
+    svg.append(g)
+  }
+</script>
+</body>
+</html>
