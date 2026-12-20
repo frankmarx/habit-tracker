@@ -20,8 +20,8 @@ console setup (Cognito, Neon, Secrets Manager, Amplify) is in
 | --- | --- | --- |
 | App | `npm run dev`, http://localhost:5173 | Amplify `main` branch, `https://main.<appId>.amplifyapp.com` |
 | Backend | `npm run dev` in `backend/`, http://localhost:8788 | Lambda `habit-tracker` (stack `habit-tracker`) |
-| Secret | `local/habit-tracker` | `prod/habit-tracker` |
-| Database | Neon `local` branch (test data) | Neon `production` branch (your real habits) |
+| Secret | `prod/habit-tracker` | `prod/habit-tracker` |
+| Database | Neon `production` branch | Neon `production` branch |
 | Cognito | same pool | same pool |
 
 How each side knows where it is, with no env vars: the app uses
@@ -40,8 +40,8 @@ aws configure        # or: aws sso login
 
 - Node 22 or newer (the Lambda runs Node 26).
 - AWS CLI with a login. The local backend and the `make db-*` commands use
-  it to read the `local/habit-tracker` and `prod/habit-tracker` secrets, so
-  it needs `secretsmanager:GetSecretValue` on them.
+  it to read the `prod/habit-tracker` secret, so it needs
+  `secretsmanager:GetSecretValue` on it.
 - SAM CLI, to deploy the backend. No Docker needed.
 
 Then install packages:
@@ -63,12 +63,13 @@ npm run dev                  # 1. app, http://localhost:5173
 cd backend && npm run dev    # 2. backend, http://localhost:8788
 ```
 
-- The backend prints `Loaded DB_URL from local/habit-tracker` when it can
+- The backend prints `Loaded DB_URL from prod/habit-tracker` when it can
   reach the secret, and warns if the Cognito IDs are blank.
 - Sign in with a user from the Cognito pool (adding one:
   [integrations/cognito.md](integrations/cognito.md#adding-a-user)).
-- Locally you use the Neon `local` branch, so taps while testing never
-  land in your real streaks.
+- Local and the Lambda share one database, so taps while testing locally
+  are real check-ins. Undo them, or test with a throwaway habit and delete
+  it.
 - To look at it at phone size, use the browser's device toolbar. The
   completion buzz only works on a real phone.
 
@@ -82,7 +83,7 @@ config files; the one secret is in AWS Secrets Manager (us-east-1).
 | `backend/src/config/shared.mjs` | Read by app and backend: Cognito `region`, `userPoolId`, `clientId`. **Ships to the browser: no secrets.** | `local` block | `production` block (same pool) | Cognito is faked |
 | `src/config/appConfig.js` | App only: backend URL | `http://localhost:8788` | the `FunctionUrl` from `make deploy` | not used |
 | `backend/src/config/config.mjs` | Backend only: secret name, allowed CORS origins (from `amplifyAppId`), local port | `local` block | `production` block | `local` block |
-| Secret `local/habit-tracker` / `prod/habit-tracker` | JSON with `DB_URL`: the Neon pooled connection string, ending `?sslmode=require` | `local/` (Neon `local`) | `prod/` (Neon `production`) | never read: `tests/setup.mjs` mocks it and the database |
+| Secret `prod/habit-tracker` | JSON with `DB_URL`: the Neon pooled connection string, ending `?sslmode=require` | same secret | same secret | never read: `tests/setup.mjs` mocks it and the database |
 | `backend/samconfig.toml` | Stack name, region, `SecretName` (must match the production `secretId` in `config.mjs`) | | yes | |
 | `backend/src/habits/habitOptions.mjs` | Cycles, statuses, icons, length limits (app and backend) | same | same | same |
 
@@ -104,9 +105,8 @@ From `backend/` (uses your AWS login to read `DB_URL`):
 
 ```
 make db-generate        # after editing schema.mjs: writes a migration to drizzle/
-make db-migrate-local   # apply it to the local branch, then test locally
-make db-migrate-prod    # apply it to production (shows pending, asks first)
-make db-status-local    # or db-status-prod: applied vs pending
+make db-status          # applied vs pending
+make db-migrate         # apply pending migrations (shows them, asks first)
 ```
 
 - Commit the generated `drizzle/` files with the schema change.
@@ -135,7 +135,7 @@ size: tap a card, Done, Undo, Add note, a new habit, the stats page.
 | App (`src/`, `public/`, `index.html`) | Merge to `main`; Amplify builds and deploys it |
 | Backend (`backend/src/`, `template.yaml`) | `cd backend && make deploy` |
 | `shared.mjs` or `habitOptions.mjs` | Both of the above |
-| Database schema | `make db-migrate-prod` first, then deploy the code |
+| Database schema | `make db-migrate` first, then deploy the code |
 | A secret value | Nothing; picked up on the Lambda's next cold start |
 
 ### App (Amplify)
@@ -164,8 +164,9 @@ so Amplify rebuilds. What the stack contains:
 
 ### Order for a change with a migration
 
-1. `make db-migrate-local`, test locally.
-2. `make db-migrate-prod`.
+1. `make db-migrate` (the migration has to be safe for the code that's
+   live now, since there's one database).
+2. Test locally.
 3. `make deploy` if the backend changed.
 4. Merge the PR into `main`; Amplify deploys the app.
 

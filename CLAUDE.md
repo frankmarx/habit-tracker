@@ -67,7 +67,7 @@ npm run dev | build | lint | preview      # app, http://localhost:5173
 cd backend && npm run dev                 # backend, http://localhost:8788
 cd backend && npm test                    # Vitest + PGlite (docs/testing.md)
 cd backend && make deploy
-cd backend && make db-generate | db-migrate-local | db-migrate-prod
+cd backend && make db-generate | db-status | db-migrate
 ```
 
 Check work with `npm run lint`, `npm run build` and `npm test` in
@@ -128,6 +128,8 @@ Gus likes clean, modular code and clarity over fewer files.
 - CORS lives only in `backend/src/router.mjs`, never on the Function URL.
 - Secrets live only in AWS Secrets Manager. Everything in `src/` and
   `backend/src/config/shared.mjs` ships to the browser.
-- Never hand-edit an applied migration. Migrate production before
-  deploying code that needs it.
+- Never hand-edit an applied migration. Migrate before deploying code that
+  needs it.
+- Local runs use the production database (Gus's choice): never run
+  destructive SQL or test data against it; tests use PGlite.
 - When a change needs an AWS console or Neon step, spell it out for Gus.

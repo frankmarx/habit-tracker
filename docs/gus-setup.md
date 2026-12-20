@@ -20,16 +20,13 @@ or send them to Claude and it will commit them.
    `habit-tracker`, cloud **AWS**, region **US East (N. Virginia)**,
    latest Postgres. **Create**.
 2. **Branches**: rename the default branch (`main`) to `production`
-   (⋯ > Rename). This holds your real habits.
-3. **Create branch** > name `local`, parent `production`. **Create**. Only
-   the backend on your Mac uses it, so testing never touches your real
-   streaks. It's free and needs nothing else.
-4. For each branch: **Dashboard** > **Connect** > pick the branch, turn on
+   (⋯ > Rename).
+3. **Dashboard** > **Connect** > branch `production`, turn on
    **Connection pooling**, copy the connection string. It looks like
    `postgresql://neondb_owner:...@ep-xxx-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require`
    (the host must contain `-pooler`).
 
-Save: two connection strings (production, local).
+Save: the connection string.
 
 ## 2. Cognito user pool
 
@@ -62,17 +59,14 @@ Save: User pool ID and Client ID → `shared.mjs`.
 
 ## 3. Secrets Manager
 
-Two secrets, one per database branch: `prod/habit-tracker` for the Lambda,
-`local/habit-tracker` for your Mac.
+One secret, read by the Lambda and by the backend on your Mac.
 
 1. AWS console > **Secrets Manager** > **Store a new secret**.
 2. **Other type of secret**. Key/value: key `DB_URL`, value the
-   **production** connection string from step 1. Encryption key: default.
+   connection string from step 1. Encryption key: default.
    **Next**.
 3. Secret name `prod/habit-tracker`. **Next** > no rotation > **Next** >
    **Store**.
-4. Repeat with the **local** connection string, name
-   `local/habit-tracker`.
 
 Check from your Mac (uses your AWS CLI login):
 
@@ -87,11 +81,10 @@ From the repo (after `npm install` in `backend/`, see
 
 ```
 cd backend
-make db-migrate-local
-make db-migrate-prod     # shows what's pending, type y
+make db-migrate     # shows what's pending, type y
 ```
 
-Both should end with `1 applied, 0 pending`.
+It should end with `1 applied, 0 pending`.
 
 ## 5. Amplify app
 

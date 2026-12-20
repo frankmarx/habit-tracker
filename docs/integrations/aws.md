@@ -21,10 +21,10 @@ Phone (home screen app) ──► Amplify (dist/, main branch)
 | --- | --- |
 | Amplify | One app, branch `main`, default `amplifyapp.com` URL |
 | Lambda (SAM) | Stack `habit-tracker`: function `habit-tracker` with a Function URL |
-| Secrets Manager | `prod/habit-tracker` (the Lambda) and `local/habit-tracker` (your Mac), each `{ "DB_URL": "..." }` |
+| Secrets Manager | `prod/habit-tracker`, `{ "DB_URL": "..." }`, read by the Lambda and by local runs |
 | Cognito | One user pool for local and production ([cognito.md](cognito.md)) |
 | CloudWatch | Logs `/aws/lambda/habit-tracker`, kept 30 days |
-| Neon (outside AWS) | Postgres, branches `production` and `local` ([neon.md](neon.md)) |
+| Neon (outside AWS) | Postgres, branch `production` ([neon.md](neon.md)) |
 
 ## Amplify
 
@@ -59,10 +59,8 @@ One function (`backend/template.yaml`, settings in
 
 ## Secrets Manager
 
-Two secrets, `prod/habit-tracker` (read by the Lambda) and
-`local/habit-tracker` (read by the backend on your Mac), each a JSON object
-with one key, `DB_URL`
+One secret, `prod/habit-tracker`: a JSON object with one key, `DB_URL`
 ([development.md, Config and secrets](../development.md#config-and-secrets)).
-Changing a value needs no deploy: the Lambda picks it up on its next cold
-start. Your AWS CLI login needs `GetSecretValue` on both for local runs and
-`make db-*`.
+The Lambda reads it with its role; local runs and `make db-*` read it with
+your AWS CLI login, which needs `GetSecretValue` on it. Changing the value
+needs no deploy: the Lambda picks it up on its next cold start.

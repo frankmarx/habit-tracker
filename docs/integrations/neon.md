@@ -5,17 +5,11 @@ Postgres for users, habits and check-ins. Tables:
 [gus-setup.md, Neon](../gus-setup.md#1-neon-database). Commands:
 [development.md, Database](../development.md#database).
 
-## Branches
+## Branch
 
-| Branch | Used by | `DB_URL` in |
-| --- | --- | --- |
-| `production` | the Lambda (your real habits) | `prod/habit-tracker` |
-| `local` | the backend on your Mac (test data) | `local/habit-tracker` |
-
-The `local` branch isn't a deployed environment; it just keeps test taps
-out of your real streaks.
-
-Tests use PGlite in memory instead ([testing.md](../testing.md)).
+One branch, `production`, used by the Lambda and by local runs. Its pooled
+connection string is `DB_URL` in the `prod/habit-tracker` secret. Tests use
+PGlite in memory instead ([testing.md](../testing.md)).
 
 - Use the **pooled** connection string (host contains `-pooler`), with
   `?sslmode=require`. The backend upgrades it to `verify-full`.

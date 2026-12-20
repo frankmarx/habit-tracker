@@ -12,8 +12,8 @@ is how docs and code drift apart.
    PGlite.
 5. `docs/reference/schema.md` and `schema.html` (the `tables` data).
 6. `docs/reference/api.md` if an answer changes.
-7. Tell Gus: `make db-migrate-local`, then `make db-migrate-prod` before
-   `make deploy`.
+7. Tell Gus: `make db-migrate` before `make deploy` (one database, so the
+   migration must work with the code that's live).
 
 ## New backend route
 

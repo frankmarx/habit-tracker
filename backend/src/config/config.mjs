@@ -2,11 +2,11 @@
 //   local        `npm run dev` (server.mjs) and scripts
 //   production   the habit-tracker Lambda (Amplify `main` branch)
 // Settings the app also needs (Cognito) are in shared.mjs and merged in.
-// DB_URL is in Secrets Manager (secretsAccess.mjs), not here. The secret also
-// picks the database: local/habit-tracker holds the Neon `local` branch
-// (test data, so trying things never touches your real streaks),
-// prod/habit-tracker the `production` branch. If you change the production
-// secretId, change samconfig.toml too (it scopes the Lambda's IAM permission).
+// DB_URL is in Secrets Manager (secretsAccess.mjs), not here. There's one
+// database (Neon `production` branch) and one secret, prod/habit-tracker:
+// local runs read it with your AWS CLI login, so what you tap locally lands
+// in your real habits. If you change secretId, change samconfig.toml too (it
+// scopes the Lambda's IAM permission).
 
 import * as shared from './shared.mjs'
 
@@ -18,7 +18,7 @@ const amplifyAppId = ''
 export const environments = {
   local: {
     region: 'us-east-1',
-    secretId: 'local/habit-tracker',
+    secretId: 'prod/habit-tracker', // same database as the Lambda
     allowedOrigins: ['http://localhost:5173'], // Vite on your Mac (npm run dev)
     port: 8788,
   },
