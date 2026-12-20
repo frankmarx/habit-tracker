@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Habit Tracker backend (one Lambda behind a Function URL)
+
+# Deploy from backend/:  make deploy  (sam build && sam deploy; settings in
+# samconfig.toml). Non-secret settings live in src/config/config.mjs; DB_URL
+# in Secrets Manager. SecretName only scopes IAM and must match the
+# production secretId in src/config/config.mjs.
+
+Parameters:
+  SecretName:
+    Type: String
+    Default: prod/habit-tracker
+    Description: Secrets Manager secret with DB_URL
+
+Resources:
+  BackendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: habit-tracker
+      CodeUri: .
+      Handler: src/lambda.handler
+      Runtime: nodejs26.x
+      Architectures: [arm64]
+      MemorySize: 256
+      Timeout: 10
+      LoggingConfig:
+        LogGroup: !Ref BackendLogGroup
+      # No Cors block on purpose: src/router.mjs owns CORS headers, and a
+      # second set from Lambda makes browsers reject the response.
+      FunctionUrlConfig:
+        AuthType: NONE
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Sub arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${SecretName}-*
+
+  # Function URLs created since October 2025 also need lambda:InvokeFunction
+  # for public callers (SAM adds the lambda:InvokeFunctionUrl half).
+  BackendFunctionUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref BackendFunction
+      Action: lambda:InvokeFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+  BackendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/habit-tracker
+      RetentionInDays: 30
+
+Outputs:
+  FunctionUrl:
+    Description: Backend base URL. Put it in src/config/appConfig.js (backendUrl, no trailing slash).
+    Value: !GetAtt BackendFunctionUrl.FunctionUrl

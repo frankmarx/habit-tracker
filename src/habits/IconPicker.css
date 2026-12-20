@@ -1,0 +1,23 @@
+/* IconPicker.jsx */
+
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.icon-picker__option {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--color-fill);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.icon-picker__option--on {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  transform: scale(1.08);
+}

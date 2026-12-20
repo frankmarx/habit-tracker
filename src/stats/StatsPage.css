@@ -1,0 +1,134 @@
+/* StatsPage.jsx, StatTile.jsx, HabitStatsCard.jsx, HistoryGrid.jsx */
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.stat-tile__value {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.stat-tile__label {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.stats-card--paused {
+  opacity: 0.7;
+}
+
+.stats-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats-card__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--color-fill);
+  font-size: 1.4rem;
+}
+
+.stats-card__title {
+  font-size: 1.05rem;
+}
+
+.stats-card__cycle {
+  font-size: 0.82rem;
+}
+
+.stats-card__numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stats-card__numbers dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stats-card__numbers dd {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 4px;
+  list-style: none;
+}
+
+.history--weekly,
+.history--monthly {
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.history__cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--color-fill);
+}
+
+.history__cell--done {
+  background: var(--color-done);
+}
+
+.history__cell--now {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.history__caption {
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+
+.stats-zone {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  text-align: center;
+}

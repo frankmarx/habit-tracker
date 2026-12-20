@@ -1,0 +1,13 @@
+# sam deploy settings (make deploy). SecretName must match the production
+# secretId in src/config/config.mjs.
+version = 0.1
+
+[default.global.parameters]
+stack_name = "habit-tracker"
+region = "us-east-1"
+
+[default.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = "SecretName=prod/habit-tracker"
