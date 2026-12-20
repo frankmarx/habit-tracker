@@ -13,7 +13,7 @@ Each doc has one reader and one job. Read only the doc for the task;
 
 | Task | Read |
 | --- | --- |
-| Setup, running, config and secrets, database commands, deploying to dev and prod | `docs/development.md` |
+| Setup, running, config and secrets, database commands, deploying | `docs/development.md` |
 | Writing or running tests | `docs/testing.md` |
 | An outside service's settings (Amplify, Lambda, Secrets Manager, Cognito, Neon) | `docs/integrations/<service>.md` |
 | Gus's one-time console setup | `docs/gus-setup.md` |
@@ -38,9 +38,9 @@ Each doc has one reader and one job. Read only the doc for the task;
 
 ## Branches and PRs
 
-- PRs target `development`. Straight to `main` only when Gus says it's a
-  rush. Squash feature branches into `development`; merge `development`
-  into `main` with a merge commit (never squash).
+- One environment: `main` is production (Amplify deploys every push). There
+  is no deployed dev environment; try changes locally. PRs target `main` and
+  are squash-merged.
 - Gus reviews by checking out the branch and leaving `// REVIEW` comments.
   Always tell him the branch name and how to fetch it
   (`git fetch origin <branch> && git checkout <branch>`). Work through every
@@ -66,8 +66,8 @@ Each doc has one reader and one job. Read only the doc for the task;
 npm run dev | build | lint | preview      # app, http://localhost:5173
 cd backend && npm run dev                 # backend, http://localhost:8788
 cd backend && npm test                    # Vitest + PGlite (docs/testing.md)
-cd backend && make deploy-dev | deploy-prod
-cd backend && make db-generate | db-migrate-dev | db-migrate-prod
+cd backend && make deploy
+cd backend && make db-generate | db-migrate-local | db-migrate-prod
 ```
 
 Check work with `npm run lint`, `npm run build` and `npm test` in
@@ -86,11 +86,10 @@ size.
   properties for computed values (the burst dots).
 - Cognito is called straight from the page with `fetch`
   (`src/auth/cognito.js`); no Amplify library, no AWS SDK in the app.
-- Backend: one Lambda per stage (`habit-tracker-dev`, `habit-tracker-prod`)
-  behind a Function URL, deployed with SAM. `backend/server.mjs` runs the
+- Backend: one Lambda (`habit-tracker`) behind a Function URL, deployed with SAM. `backend/server.mjs` runs the
   same router locally with plain node. Neon Postgres via Drizzle.
-- Hosting: Amplify (default `amplifyapp.com` domain, no custom domain),
-  `main` = prod, `development` = dev.
+- Hosting: Amplify, `main` branch only (default `amplifyapp.com` domain,
+  no custom domain).
 - Config: no `.env` files, no env vars we set. Non-secret settings in
   checked-in config files; `DB_URL` in AWS Secrets Manager
   (`docs/development.md`, "Config and secrets").

@@ -9,8 +9,11 @@ Postgres for users, habits and check-ins. Tables:
 
 | Branch | Used by | `DB_URL` in |
 | --- | --- | --- |
-| `production` | the prod Lambda | `prod/habit-tracker` |
-| `development` | local dev and the dev Lambda | `dev/habit-tracker` |
+| `production` | the Lambda (your real habits) | `prod/habit-tracker` |
+| `local` | the backend on your Mac (test data) | `local/habit-tracker` |
+
+The `local` branch isn't a deployed environment; it just keeps test taps
+out of your real streaks.
 
 Tests use PGlite in memory instead ([testing.md](../testing.md)).
 

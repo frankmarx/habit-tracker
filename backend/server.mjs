@@ -1,7 +1,7 @@
 // Local dev server: `npm run dev` → http://localhost:8788. Uses the same
 // router as the Lambda, the "local" block in src/config/config.mjs, and
-// DB_URL from the dev/habit-tracker secret (via your AWS CLI login), so it
-// talks to the Neon development branch.
+// DB_URL from the local/habit-tracker secret (via your AWS CLI login), so it
+// talks to the Neon local branch, never production.
 
 import http from 'node:http'
 import config from './src/config/config.mjs'
