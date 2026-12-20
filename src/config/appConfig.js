@@ -12,7 +12,7 @@ const shared = import.meta.env.DEV ? local : production
 const appConfig = {
   // Backend base URL, no trailing slash. Production is the FunctionUrl
   // output of `make deploy` (backend/template.yaml).
-  backendUrl: (import.meta.env.DEV ? 'http://localhost:8788' : '').replace(/\/+$/, ''),
+  backendUrl: (import.meta.env.DEV ? 'http://localhost:8788' : 'https://dsrmi7e4nxcrpzzwjrk4qe4une0kcpqv.lambda-url.us-east-1.on.aws').replace(/\/+$/, ''),
   cognito: shared.cognito,
 }
 
