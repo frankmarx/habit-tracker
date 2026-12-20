@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Completing a habit</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f5f7, #0e0f13);
+    --card: light-dark(#fff, #1a1c22);
+    --text: light-dark(#15171c, #f2f3f6);
+    --muted: light-dark(#6b7180, #9198a8);
+    --line: light-dark(#cfd3db, #3a3e4a);
+    --app: #4f46e5;
+    --api: #f59e0b;
+    --db: #22c55e;
+  }
+  body { margin: 0; padding: 32px 20px; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  p.sub { margin: 0 0 24px; color: var(--muted); }
+  .flow { display: grid; gap: 10px; max-width: 760px; }
+  .step { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: start; padding: 14px 16px; border-radius: 14px; background: var(--card); border-left: 5px solid var(--c); }
+  .who { font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c); }
+  .what b { display: block; }
+  .what span { color: var(--muted); font-size: 0.9rem; }
+  .arrow { margin-left: 52px; color: var(--muted); }
+  .app { --c: var(--app); } .api { --c: var(--api); } .db { --c: var(--db); }
+  h2 { margin: 32px 0 12px; font-size: 1.1rem; }
+  .periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; max-width: 760px; }
+  .period { padding: 14px 16px; border-radius: 14px; background: var(--card); }
+  .period b { display: block; margin-bottom: 4px; }
+  .period code { font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>Completing a habit</h1>
+<p class="sub">Tap to saved check-in. Doc: completing-a-habit.md</p>
+
+<div class="flow">
+  <div class="step app"><div class="who">App</div><div class="what"><b>Tap card → it flips</b><span>Done · Add note (HabitCard.jsx)</span></div></div>
+  <div class="arrow">↓</div>
+  <div class="step app"><div class="who">App</div><div class="what"><b>Reward, inside the tap</b><span>buzz · chime · burst · toast with Undo · confetti if all done (useCelebration.js, rewards/)</span></div></div>
+  <div class="arrow">↓</div>
+  <div class="step app"><div class="who">App</div><div class="what"><b>Card turns green at once</b><span>PUT /habits/:id/done { note? } + Authorization + X-Timezone (useHabits.js)</span></div></div>
+  <div class="arrow">↓</div>
+  <div class="step api"><div class="who">Lambda</div><div class="what"><b>Check token, save time zone</b><span>accounts/signedInUser.mjs</span></div></div>
+  <div class="arrow">↓</div>
+  <div class="step api"><div class="who">Lambda</div><div class="what"><b>Work out the current period</b><span>now → local date in user's zone → period start (habits/periods.mjs)</span></div></div>
+  <div class="arrow">↓</div>
+  <div class="step db"><div class="who">Neon</div><div class="what"><b>Insert habit_events row</b><span>unique (habit_id, period_start): a second tap adds nothing (habits/completions.mjs)</span></div></div>
+  <div class="arrow">↓</div>
+  <div class="step app"><div class="who">App</div><div class="what"><b>Card shows saved state + streak</b><span>on error: card goes back, message shows</span></div></div>
+</div>
+
+<h2>Period start by cycle</h2>
+<div class="periods">
+  <div class="period"><b>Daily</b>that local day<br /><code>2027-01-14</code></div>
+  <div class="period"><b>Weekly</b>that week's Monday<br /><code>2027-01-11</code></div>
+  <div class="period"><b>Monthly</b>the 1st<br /><code>2027-01-01</code></div>
+</div>
+</body>
+</html>
