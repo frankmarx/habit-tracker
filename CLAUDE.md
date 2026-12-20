@@ -80,10 +80,10 @@ size.
 
 - React 19 + Vite + React Router 7, plain JavaScript (no TypeScript). The
   overview loads with the app; sign-in and stats are lazy-loaded
-  (`src/App.jsx`).
+  (`src/App.jsx`). Icons are `lucide-react` line icons; light mode only.
 - Plain `.css` next to the component that imports it; `src/styles/base.css`
   loads first. No CSS framework. No inline `style={{}}` except CSS custom
-  properties for computed values (the burst dots).
+  properties for computed values (burst dots, habit icon colors).
 - Cognito is called straight from the page with `fetch`
   (`src/auth/cognito.js`); no Amplify library, no AWS SDK in the app.
 - Backend: one Lambda (`habit-tracker`) behind a Function URL, deployed with SAM. `backend/server.mjs` runs the
@@ -99,7 +99,7 @@ size.
 Gus likes clean, modular code and clarity over fewer files.
 
 - Organize by feature, not catch-all folders. App: `src/auth/`,
-  `src/habits/`, `src/stats/`, `src/rewards/`; shared pieces in
+  `src/habits/`, `src/stats/`, `src/rewards/`, `src/settings/`; shared pieces in
   `src/components/` (`forms/`, `modals/`, `layout/`) and `src/hooks/`.
   Backend: `backend/src/accounts/`, `habits/`, `stats/`.
 - Reuse before writing new markup: every popup is built on

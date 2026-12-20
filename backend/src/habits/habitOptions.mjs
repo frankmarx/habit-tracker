@@ -9,11 +9,13 @@ export const STATUSES = ['active', 'paused', 'archived']
 export const CYCLE_LABELS = { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly' }
 export const STATUS_LABELS = { active: 'Active', paused: 'Paused', archived: 'Archived' }
 
+// Icon names. The app draws each one (src/habits/habitIcons.js); the
+// backend only checks the name is on this list.
 export const ICONS = [
-  '✅', '💧', '🏃', '🚶', '🧘', '💪', '🚴', '🏊',
-  '📚', '✍️', '🎸', '🥁', '🎹', '🎧', '🧠', '💤',
-  '🥗', '🍎', '☕', '🚭', '🦷', '💊', '🧹', '🪴',
-  '💰', '📞', '📵', '🌅', '🙏', '❤️', '🐕', '⭐',
+  'check', 'water', 'run', 'bike', 'swim', 'meditate', 'strength', 'sleep',
+  'read', 'write', 'learn', 'code', 'music', 'guitar', 'drums', 'listen',
+  'eat-well', 'fruit', 'coffee', 'no-smoking', 'meds', 'tidy', 'grow', 'outdoors',
+  'save', 'call', 'no-phone', 'morning', 'love', 'pet', 'create', 'star',
 ]
 
 export const TITLE_MAX = 80

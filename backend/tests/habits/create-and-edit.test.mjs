@@ -16,14 +16,14 @@ describe('habits', () => {
     const res = await request({
       method: 'POST',
       path: '/habits',
-      body: newHabit({ title: '  Practice drums ', description: '20 minutes', icon: '🥁', cycle: 'weekly' }),
+      body: newHabit({ title: '  Practice drums ', description: '20 minutes', icon: 'drums', cycle: 'weekly' }),
     })
 
     expect(res.status).toBe(201)
     expect(res.body.habit).toMatchObject({
       title: 'Practice drums',
       description: '20 minutes',
-      icon: '🥁',
+      icon: 'drums',
       cycle: 'weekly',
       status: 'active',
       period: { done: false },
@@ -36,7 +36,7 @@ describe('habits', () => {
     signInAs()
     const post = (body) => request({ method: 'POST', path: '/habits', body })
     expect((await post(newHabit({ title: ' ' }))).body.error).toBe('Give the habit a title')
-    expect((await post(newHabit({ icon: '🦖' }))).status).toBe(400)
+    expect((await post(newHabit({ icon: 'dinosaur' }))).status).toBe(400)
     expect((await post(newHabit({ cycle: 'hourly' }))).status).toBe(400)
     expect((await post('not json')).status).toBe(400)
   })
@@ -49,7 +49,7 @@ describe('habits', () => {
     const res = await request({ method: 'PUT', path: `/habits/${habit.id}`, body: { title: 'Water', status: 'paused' } })
 
     expect(res.status).toBe(200)
-    expect(res.body.habit).toMatchObject({ title: 'Water', status: 'paused', icon: '💧' })
+    expect(res.body.habit).toMatchObject({ title: 'Water', status: 'paused', icon: 'water' })
     expect(res.body.habit.updatedAt > habit.updatedAt).toBe(true)
     expect(res.body.habit.createdAt).toBe(habit.createdAt)
   })

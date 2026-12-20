@@ -24,7 +24,7 @@ One row per Cognito account, created on its first request.
 | `user_id` | uuid | → `users.id`, delete cascades; indexed |
 | `title` | text | up to 80 characters |
 | `description` | text | default `''`, up to 500 |
-| `icon` | text | an emoji from `habitOptions.mjs` |
+| `icon` | text | an icon name from `habitOptions.mjs` |
 | `cycle` | enum `habit_cycle` | `daily`, `weekly`, `monthly` |
 | `status` | enum `habit_status` | `active`, `paused`, `archived` |
 | `created_at` | timestamptz | create date |

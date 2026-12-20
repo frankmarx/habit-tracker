@@ -29,6 +29,6 @@ cd backend && npm run test:watch
 | --- | --- |
 | `habits/periods.test.mjs` | Local day vs UTC, Monday weeks, months, daylight saving, time zone names |
 | `habits/create-and-edit.test.mjs` | Create, validate, edit (modified date moves), list, delete, one user can't see or change another's habit |
-| `habits/marking-done.test.mjs` | Done, second tap, note, undo, streak on the card, reset at local midnight, weekly reset on Monday, travel to another zone, paused habits, cycle changes |
+| `habits/marking-done.test.mjs` | Done, second tap, note, undo, current streak, reset at local midnight, weekly reset on Monday, travel to another zone, paused habits, cycle changes |
 | `accounts/signed-in-user.test.mjs` | 401 without sign-in, user row created, time zone saved from `X-Timezone`, bad zone ignored |
 | `stats/streaks.test.mjs` | Current and best streaks, weekly streaks, history and rate, `GET /stats` |

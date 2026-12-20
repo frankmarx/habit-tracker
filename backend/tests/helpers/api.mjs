@@ -16,7 +16,7 @@ export async function request({ method = 'GET', path, headers = authHeaders(), b
   return { status: res.statusCode, headers: res.headers, body: res.body ? JSON.parse(res.body) : null }
 }
 
-export const newHabit = (overrides = {}) => ({ title: 'Drink water', icon: '💧', cycle: 'daily', ...overrides })
+export const newHabit = (overrides = {}) => ({ title: 'Drink water', icon: 'water', cycle: 'daily', ...overrides })
 
 // Creates a habit as the signed-in user and returns it.
 export async function createHabit(overrides, timezone) {

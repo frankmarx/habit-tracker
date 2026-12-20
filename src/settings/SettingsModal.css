@@ -1,0 +1,22 @@
+/* SettingsModal.jsx */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings__group {
+  padding: 4px 16px;
+  border-radius: var(--radius);
+  background: var(--color-fill);
+}
+
+.settings__account {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.settings__sign-out {
+  background: var(--color-fill);
+}

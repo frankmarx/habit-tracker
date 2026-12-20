@@ -1,4 +1,5 @@
 import HistoryGrid from './HistoryGrid.jsx'
+import HabitIcon from '../habits/HabitIcon.jsx'
 import { streakLabel } from '../rewards/milestones.js'
 import { CYCLE_LABELS } from '../../backend/src/habits/habitOptions.mjs'
 
@@ -10,9 +11,7 @@ function HabitStatsCard({ habit }) {
   return (
     <article className={`stats-card${habit.status === 'paused' ? ' stats-card--paused' : ''}`}>
       <header className="stats-card__head">
-        <span className="stats-card__icon" aria-hidden="true">
-          {habit.icon}
-        </span>
+        <HabitIcon name={habit.icon} size={40} />
         <div>
           <h2 className="stats-card__title">{habit.title}</h2>
           <p className="stats-card__cycle muted">

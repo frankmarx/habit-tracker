@@ -2,8 +2,8 @@
 
 A simple habit tracker that lives on your phone's home screen. You make a
 habit (title, description, icon, and whether it repeats daily, weekly or
-monthly), then tap its card each time you do it. Cards turn green, streaks
-count up, and everything resets at midnight wherever you are
+monthly), then tap its card each time you do it. Cards turn green and
+everything resets at midnight wherever you are
 ([how periods work](docs/flows/completing-a-habit.md)). A stats page shows
 streaks, completion rate and recent history.
 
@@ -54,13 +54,14 @@ habit-tracker/
 ├── src/                       the app (React 19 + Vite); all of it ships to the browser
 │   ├── App.jsx                routes: /sign-in, / (overview), /stats
 │   ├── config/appConfig.js    backend URL (local or the Lambda), Cognito IDs
-│   ├── styles/base.css        tokens (light and dark), buttons, fields
+│   ├── styles/base.css        tokens (light mode only), buttons, fields
 │   ├── api/                   backendApi.js: every backend call
 │   ├── auth/                  Cognito calls, sign-in page, new-password step, guards
-│   ├── habits/                overview page, habit card, note and edit popups, useHabits
+│   ├── habits/                overview page, habit card, habit icons, note and edit popups, useHabits
 │   ├── stats/                 stats page, history grid
 │   ├── rewards/               burst, confetti, chime, haptics, streak milestones
-│   ├── components/            shared forms/, modals/ (base Modal), layout/ (shell, toast)
+│   ├── settings/              settings popup (completion sound, sign out)
+│   ├── components/            shared forms/ (incl. Switch), modals/ (base Modal), layout/ (top bar, logo, toast)
 │   └── hooks/                 useAsyncAction, useBackendData
 └── backend/                   the Lambda (Node, ESM); SAM packages this folder
     ├── template.yaml          SAM: the function, its Function URL, permission, log group

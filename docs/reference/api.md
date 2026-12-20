@@ -9,7 +9,7 @@ A **habit** in answers:
 
 ```json
 {
-  "id": "uuid", "title": "Drink water", "description": "", "icon": "💧",
+  "id": "uuid", "title": "Drink water", "description": "", "icon": "water",
   "cycle": "daily", "status": "active",
   "createdAt": "2027-01-14T05:00:00.000Z", "updatedAt": "2027-01-14T05:00:00.000Z",
   "period": { "start": "2027-01-14", "done": true, "note": "Felt great", "streak": 4 }
