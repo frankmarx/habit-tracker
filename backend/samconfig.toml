@@ -1,0 +1,25 @@
+# sam deploy settings, one block per stage. Use the Makefile:
+#   make deploy-dev    → stack habit-tracker-dev   (sam deploy --config-env dev)
+#   make deploy-prod   → stack habit-tracker-prod  (sam deploy --config-env prod)
+# SecretName must match secretId for that stage in src/config/config.mjs.
+version = 0.1
+
+[dev.global.parameters]
+stack_name = "habit-tracker-dev"
+region = "us-east-1"
+
+[dev.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = "Stage=dev SecretName=dev/habit-tracker"
+
+[prod.global.parameters]
+stack_name = "habit-tracker-prod"
+region = "us-east-1"
+
+[prod.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = "Stage=prod SecretName=prod/habit-tracker"

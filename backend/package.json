@@ -1,0 +1,25 @@
+{
+  "name": "habit-tracker-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "aws-jwt-verify": "^5.2.1",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1194.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "drizzle-kit": "^0.31.11",
+    "vitest": "^5.1.2"
+  },
+  "files": [
+    "src"
+  ]
+}
