@@ -59,8 +59,8 @@ habit-tracker/
 │   ├── auth/                  Cognito calls, sign-in page, new-password step, guards
 │   ├── habits/                overview page, habit card, habit icons, note and edit popups, useHabits
 │   ├── stats/                 stats page, history grid
-│   ├── rewards/               burst, confetti, chime, haptics, streak milestones
-│   ├── settings/              settings popup (completion sound, sign out)
+│   ├── rewards/               burst, confetti, haptics, streak milestones
+│   ├── settings/              settings popup (sign out)
 │   ├── components/            shared forms/ (incl. Switch), modals/ (base Modal), layout/ (top bar, logo, toast)
 │   └── hooks/                 useAsyncAction, useBackendData
 └── backend/                   the Lambda (Node, ESM); SAM packages this folder

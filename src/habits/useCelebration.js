@@ -7,7 +7,7 @@ const PRAISE = ['Nice!', 'Nailed it!', 'Done and done.', 'Keep it rolling!', 'On
 
 // The reward side of completing a habit: which card bursts, the toast (with
 // Undo), and full-screen confetti when the last habit due is done. Call
-// cheer(habit, habits) inside the tap, before saving, so the buzz and chime
+// cheer(habit, habits) inside the tap, before saving, so the buzz
 // are allowed to play.
 //   burst      { id, key } of the card to burst, or null
 //   toast      { key, message, habitId } or null
@@ -30,7 +30,7 @@ export function useCelebration() {
       kind === 'allDone'
         ? 'All done! 🎉'
         : kind === 'milestone'
-          ? `🔥 ${streakLabel(streak, habit.cycle)} in a row!`
+          ? `${streakLabel(streak, habit.cycle)} in a row!`
           : PRAISE[Math.floor(Math.random() * PRAISE.length)]
     setToast({ key, message, habitId: habit.id })
   }, [])

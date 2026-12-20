@@ -55,7 +55,7 @@ Each doc has one reader and one job. Read only the doc for the task;
 - Simple to use: one tap to the choice, one more to finish. No setup the
   user has to think about (time zone is automatic).
 - Completing a habit must feel rewarding (`docs/business/product.md`).
-  Keep the burst, buzz, chime and Undo toast working on every completion
+  Keep the burst, buzz and Undo toast working on every completion
   path.
 - Low maintenance and cheap to run: one Lambda, one database, no extra
   services unless they clearly earn their keep.

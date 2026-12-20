@@ -1,5 +1,6 @@
 import HistoryGrid from './HistoryGrid.jsx'
 import HabitIcon from '../habits/HabitIcon.jsx'
+import StreakCount from './StreakCount.jsx'
 import { streakLabel } from '../rewards/milestones.js'
 import { CYCLE_LABELS } from '../../backend/src/habits/habitOptions.mjs'
 
@@ -24,7 +25,9 @@ function HabitStatsCard({ habit }) {
       <dl className="stats-card__numbers">
         <div>
           <dt>Streak</dt>
-          <dd>🔥 {habit.currentStreak}</dd>
+          <dd>
+            <StreakCount value={habit.currentStreak} />
+          </dd>
         </div>
         <div>
           <dt>Best</dt>

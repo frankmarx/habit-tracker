@@ -24,8 +24,8 @@ good every time. What we do, and why:
 | --- | --- |
 | The card flips to show the choices, then turns green with a drawn check and a popping icon | Instant, physical-feeling feedback for every action ("juice" from game design) |
 | A burst of colored dots around the card | Celebration right where your eyes are |
-| A short rising chime and a buzz | Sound and touch make it feel like a real button. Sound can be turned off in Settings (gear, top right) |
-| Bigger chime and a "🔥 7 days in a row!" toast at 3, 7, 14, 30… | Milestones are occasional and bigger, so they stay special. Streaks otherwise live on the stats page, keeping cards clean |
+| A buzz | Touch makes it feel like a real button. No sound (Gus's choice) |
+| A stronger buzz and a "7 days in a row!" toast at 3, 7, 14, 30… | Milestones are occasional and bigger, so they stay special. Streaks otherwise live on the stats page, keeping cards clean |
 | Varied praise in the toast ("Nailed it!", "One more down!") | Small surprises feel better than the same message every time |
 | Confetti and "All done! 🎉" when the last habit is finished | Rewards finishing the whole set, not just one |
 | Undo right in the toast | Celebrating should never be scary; an accidental tap is easy to fix |

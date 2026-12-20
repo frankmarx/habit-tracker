@@ -17,7 +17,7 @@ import './OverviewPage.css'
 const todayLabel = () => new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
 // / : every habit as a card, grouped by cycle, with a progress ring. Tap a
-// card for Done / Add note; the reward (burst, buzz, chime, toast with Undo,
+// card for Done / Add note; the reward (burst, buzz, toast with Undo,
 // confetti when everything is done) is in useCelebration.
 function OverviewPage() {
   const { habits, loading, error, complete, undo, save, remove } = useHabits()
