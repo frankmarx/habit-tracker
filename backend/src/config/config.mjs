@@ -13,7 +13,7 @@ import * as shared from './shared.mjs'
 // Amplify > the app > App settings > General > App ID (looks like d1a2b3c4d5e6f).
 // Amplify serves main at https://main.<appId>.amplifyapp.com, the only
 // origin CORS lets call the deployed backend. Blank = only localhost works.
-const amplifyAppId = ''
+const amplifyAppId = 'dy17k28mhrhbu'
 
 export const environments = {
   local: {
