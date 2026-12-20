@@ -12,7 +12,7 @@ or send them to Claude and it will commit them.
 | --- | --- |
 | Cognito User pool ID, Client ID | `backend/src/config/shared.mjs`, `cognito` |
 | Amplify App ID | `backend/src/config/config.mjs`, `amplifyAppId` |
-| Dev and prod `FunctionUrl` | `src/config/appConfig.js`, `backendUrls` |
+| `FunctionUrl` | `src/config/appConfig.js`, production `backendUrl` |
 
 ## 1. Neon database
 
@@ -21,13 +21,12 @@ or send them to Claude and it will commit them.
    latest Postgres. **Create**.
 2. **Branches**: rename the default branch (`main`) to `production`
    (⋯ > Rename).
-3. **Create branch** > name `development`, parent `production`. **Create**.
-4. For each branch: **Dashboard** > **Connect** > pick the branch, turn on
+3. **Dashboard** > **Connect** > branch `production`, turn on
    **Connection pooling**, copy the connection string. It looks like
    `postgresql://neondb_owner:...@ep-xxx-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require`
    (the host must contain `-pooler`).
 
-Save: two connection strings (production, development).
+Save: the connection string.
 
 ## 2. Cognito user pool
 
@@ -60,21 +59,19 @@ Save: User pool ID and Client ID → `shared.mjs`.
 
 ## 3. Secrets Manager
 
-Two secrets, one per database branch.
+One secret, read by the Lambda and by the backend on your Mac.
 
 1. AWS console > **Secrets Manager** > **Store a new secret**.
 2. **Other type of secret**. Key/value: key `DB_URL`, value the
-   **development** connection string from step 1. Encryption key: default.
+   connection string from step 1. Encryption key: default.
    **Next**.
-3. Secret name `dev/habit-tracker`. **Next** > no rotation > **Next** >
+3. Secret name `prod/habit-tracker`. **Next** > no rotation > **Next** >
    **Store**.
-4. Repeat with the **production** connection string, name
-   `prod/habit-tracker`.
 
 Check from your Mac (uses your AWS CLI login):
 
 ```
-aws secretsmanager get-secret-value --region us-east-1 --secret-id dev/habit-tracker --query SecretString
+aws secretsmanager get-secret-value --region us-east-1 --secret-id prod/habit-tracker --query SecretString
 ```
 
 ## 4. Create the tables
@@ -84,11 +81,10 @@ From the repo (after `npm install` in `backend/`, see
 
 ```
 cd backend
-make db-migrate-dev
-make db-migrate-prod     # shows what's pending, type y
+make db-migrate     # shows what's pending, type y
 ```
 
-Both should end with `1 applied, 0 pending`.
+It should end with `1 applied, 0 pending`.
 
 ## 5. Amplify app
 
@@ -97,34 +93,29 @@ Both should end with `1 applied, 0 pending`.
 2. Build settings: Amplify detects Vite (build `npm run build`, output
    `dist`). Leave everything else, no environment variables. **Next** >
    **Save and deploy**.
-3. App > **Hosting** > **Branches** (or **Add branch**): add
-   `development`, auto-build on.
-4. App > **Hosting** > **Rewrites and redirects** > **Manage redirects** >
+3. App > **Hosting** > **Rewrites and redirects** > **Manage redirects** >
    add: source
    `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|ttf|xml|webp|avif|webmanifest)$)([^.]+$)/>`,
    target `/index.html`, type **200 (Rewrite)**. **Save**.
-5. App > **App settings** > **General settings**: copy the **App ID**
-   (like `d1a2b3c4d5e6f`). Your URLs are
-   `https://main.<App ID>.amplifyapp.com` and
-   `https://development.<App ID>.amplifyapp.com`.
+4. App > **App settings** > **General settings**: copy the **App ID**
+   (like `d1a2b3c4d5e6f`). Your app's URL is
+   `https://main.<App ID>.amplifyapp.com`.
 
 Save: App ID → `config.mjs` (`amplifyAppId`).
 
 ## 6. Deploy the backend
 
-After the Cognito IDs and App ID are committed (both stacks read them):
+After the Cognito IDs and App ID are committed (the Lambda reads them):
 
 ```
 cd backend
-make deploy-dev       # review the change set, type y
-make deploy-prod
+make deploy       # review the change set, type y
 ```
 
-Each ends by printing `FunctionUrl`. Save both → `appConfig.js`
-(`backendUrls.development` and `.production`, no trailing slash), then
-merge so Amplify rebuilds.
+It ends by printing `FunctionUrl`. Save it → `appConfig.js` (production
+`backendUrl`, no trailing slash), then merge so Amplify rebuilds.
 
-Check: `curl -i <prod FunctionUrl>/habits` answers 401 `Not signed in`.
+Check: `curl -i <FunctionUrl>/habits` answers 401 `Not signed in`.
 
 ## 7. Put it on your phone
 
@@ -138,6 +129,6 @@ new password, then add it to the home screen
 | --- | --- |
 | Sign-in says "Accounts are not set up yet" | Cognito IDs missing in `shared.mjs`, or Amplify hasn't rebuilt since |
 | "Sign-in is not enabled for this app yet" | Step 2.9: tick `ALLOW_USER_PASSWORD_AUTH` |
-| "Couldn't reach the server" after signing in | `backendUrls` blank, or `amplifyAppId` wrong (CORS); redeploy the backend after fixing `config.mjs` |
-| Backend log: `Could not load secret` / AccessDenied | Secret name doesn't match `samconfig.toml` / `config.mjs`, or wrong region |
-| Refreshing `/stats` shows a 404 | Step 5.4 rewrite missing |
+| "Couldn't reach the server" after signing in | `backendUrl` blank, or `amplifyAppId` wrong (CORS); redeploy the backend after fixing `config.mjs` |
+| Backend log: `Could not load secret` / AccessDenied | Secret name isn't `prod/habit-tracker` (must match `samconfig.toml` and `config.mjs`), or wrong region |
+| Refreshing `/stats` shows a 404 | Step 5.3 rewrite missing |

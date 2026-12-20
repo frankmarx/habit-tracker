@@ -21,7 +21,7 @@ Each doc has one reader and one job. Folders group them by job.
 | Doc | What's in it |
 | --- | --- |
 | [Gus Setup](docs/gus-setup.md) | One-time setup in the AWS console, Neon and Amplify, in order |
-| [Development](docs/development.md) | Setup, running locally, config and secrets, database, checks, deploying to dev and prod |
+| [Development](docs/development.md) | Setup, running locally, config and secrets, database, checks, deploying |
 | [Testing](docs/testing.md) | What the backend tests cover and how they work |
 | **[integrations/](docs/integrations/)** | **How each outside service is set up** |
 | [AWS](docs/integrations/aws.md) | Amplify, Lambda (SAM), Secrets Manager |
@@ -53,7 +53,7 @@ habit-tracker/
 ├── public/                    manifest.webmanifest, app icons, favicon
 ├── src/                       the app (React 19 + Vite); all of it ships to the browser
 │   ├── App.jsx                routes: /sign-in, / (overview), /stats
-│   ├── config/appConfig.js    picks local / development / production, backend URLs
+│   ├── config/appConfig.js    backend URL (local or the Lambda), Cognito IDs
 │   ├── styles/base.css        tokens (light and dark), buttons, fields
 │   ├── api/                   backendApi.js: every backend call
 │   ├── auth/                  Cognito calls, sign-in page, new-password step, guards
@@ -64,7 +64,7 @@ habit-tracker/
 │   └── hooks/                 useAsyncAction, useBackendData
 └── backend/                   the Lambda (Node, ESM); SAM packages this folder
     ├── template.yaml          SAM: the function, its Function URL, permission, log group
-    ├── samconfig.toml         dev and prod stacks
+    ├── samconfig.toml         stack name, region, secret name
     ├── Makefile               make db-* and deploy-* commands
     ├── server.mjs             local dev server, same router as the Lambda
     ├── drizzle/               generated SQL migrations (don't hand-edit)

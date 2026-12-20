@@ -1,47 +1,36 @@
 // Backend settings that aren't secret, one block per environment:
 //   local        `npm run dev` (server.mjs) and scripts
-//   development  the habit-tracker-dev Lambda (Amplify `development` branch)
-//   production   the habit-tracker-prod Lambda (Amplify `main` branch)
+//   production   the habit-tracker Lambda (Amplify `main` branch)
 // Settings the app also needs (Cognito) are in shared.mjs and merged in.
-// DB_URL is in Secrets Manager (secretsAccess.mjs), not here. The secret also
-// picks the database: dev/habit-tracker holds the Neon development branch
-// (local and the dev Lambda share it), prod/habit-tracker the production
-// branch. If you change a secretId, change samconfig.toml too (it scopes the
-// Lambda's IAM permission).
+// DB_URL is in Secrets Manager (secretsAccess.mjs), not here. There's one
+// database (Neon `production` branch) and one secret, prod/habit-tracker:
+// local runs read it with your AWS CLI login, so what you tap locally lands
+// in your real habits. If you change secretId, change samconfig.toml too (it
+// scopes the Lambda's IAM permission).
 
 import * as shared from './shared.mjs'
 
 // Amplify > the app > App settings > General > App ID (looks like d1a2b3c4d5e6f).
-// Amplify serves each branch at https://<branch>.<appId>.amplifyapp.com,
-// which is the only origin CORS lets call the deployed backend.
+// Amplify serves main at https://main.<appId>.amplifyapp.com, the only
+// origin CORS lets call the deployed backend. Blank = only localhost works.
 const amplifyAppId = 'dy17k28mhrhbu'
-const amplifyOrigin = (branch) => (amplifyAppId ? `https://${branch}.${amplifyAppId}.amplifyapp.com` : '')
 
 export const environments = {
   local: {
     region: 'us-east-1',
-    secretId: 'dev/habit-tracker',
-    // Vite on your Mac (npm run dev).
-    allowedOrigins: ['http://localhost:5173'],
+    secretId: 'prod/habit-tracker', // same database as the Lambda
+    allowedOrigins: ['http://localhost:5173'], // Vite on your Mac (npm run dev)
     port: 8788,
-  },
-  development: {
-    region: 'us-east-1',
-    secretId: 'dev/habit-tracker',
-    allowedOrigins: [amplifyOrigin('development')],
   },
   production: {
     region: 'us-east-1',
     secretId: 'prod/habit-tracker',
-    allowedOrigins: [amplifyOrigin('main')],
+    allowedOrigins: amplifyAppId ? [`https://main.${amplifyAppId}.amplifyapp.com`] : [],
   },
 }
 
-// Lambda sets AWS_LAMBDA_FUNCTION_NAME itself (template.yaml names the
-// functions habit-tracker-dev and habit-tracker-prod); we set no env vars.
-const functionName = process.env.AWS_LAMBDA_FUNCTION_NAME
-export const environment =
-  functionName === 'habit-tracker-prod' ? 'production' : functionName ? 'development' : 'local'
+// Lambda sets AWS_LAMBDA_FUNCTION_NAME itself; we set no env vars.
+export const environment = process.env.AWS_LAMBDA_FUNCTION_NAME ? 'production' : 'local'
 
 const config = { ...shared[environment], ...environments[environment] }
 

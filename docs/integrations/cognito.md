@@ -1,6 +1,6 @@
 # Cognito
 
-One user pool for every environment. How sign-in works in the app:
+One user pool for local and production. How sign-in works in the app:
 [flows/sign-in.md](../flows/sign-in.md). Creating the pool:
 [gus-setup.md, Cognito](../gus-setup.md#2-cognito-user-pool).
 

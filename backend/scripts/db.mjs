@@ -1,7 +1,7 @@
 // Applies or lists database migrations (drizzle/) for one environment.
-//   node scripts/db.mjs migrate development|production   apply pending migrations
-//   node scripts/db.mjs status  development|production   list applied / pending
-// Normally run through the Makefile (make db-migrate-dev, ...).
+//   node scripts/db.mjs migrate local|production   apply pending migrations
+//   node scripts/db.mjs status  local|production   list applied / pending
+// Normally run through the Makefile (make db-migrate, make db-status).
 
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -13,7 +13,7 @@ const MIGRATIONS = new URL('../drizzle/', import.meta.url)
 const [command, envName] = process.argv.slice(2)
 
 if (command !== 'migrate' && command !== 'status') {
-  console.error('Usage: node scripts/db.mjs migrate|status development|production')
+  console.error('Usage: node scripts/db.mjs migrate|status local|production')
   process.exit(1)
 }
 

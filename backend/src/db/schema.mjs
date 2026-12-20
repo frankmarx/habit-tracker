@@ -1,6 +1,6 @@
 // Postgres (Neon) tables. This file is the source of truth for the schema:
 // change it, then run `make db-generate` to write a migration into drizzle/,
-// and `make db-migrate-dev` / `make db-migrate-prod` to apply it.
+// and `make db-migrate` to apply it.
 // Tables and how time zones work: docs/reference/schema.md.
 //
 // Sign-in stays in Cognito; users.cognito_sub links an account to it.

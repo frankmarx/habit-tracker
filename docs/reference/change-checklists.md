@@ -12,8 +12,8 @@ is how docs and code drift apart.
    PGlite.
 5. `docs/reference/schema.md` and `schema.html` (the `tables` data).
 6. `docs/reference/api.md` if an answer changes.
-7. Tell Gus: `make db-migrate-dev`, then `make db-migrate-prod` before
-   deploying the backend.
+7. Tell Gus: `make db-migrate` before `make deploy` (one database, so the
+   migration must work with the code that's live).
 
 ## New backend route
 
@@ -33,4 +33,4 @@ is how docs and code drift apart.
    `backend/src/habits/periods.mjs`, `HISTORY_LENGTH` in
    `backend/src/stats/streaks.mjs`, `UNITS` in `src/rewards/milestones.js`
    and `SPANS` in `src/stats/HistoryGrid.jsx`, plus tests.
-3. Deploy both (Amplify and SAM).
+3. Deploy both: merge to `main` (Amplify) and `make deploy` (SAM).
