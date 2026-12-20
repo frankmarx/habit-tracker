@@ -18,3 +18,4 @@ export const ICONS = [
 
 export const TITLE_MAX = 80
 export const DESCRIPTION_MAX = 500
+export const NOTE_MAX = 500

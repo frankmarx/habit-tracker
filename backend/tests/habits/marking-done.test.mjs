@@ -19,6 +19,27 @@ describe('marking done', () => {
     expect(second.body.habit.period.done).toBe(true)
   })
 
+  it('saves a note with the check-in, and a later note replaces it', async () => {
+    signInAs()
+    const habit = await createHabit()
+
+    expect((await markDone(habit.id, undefined, { note: ' Felt great ' })).body.habit.period.note).toBe('Felt great')
+    expect((await markDone(habit.id)).body.habit.period.note).toBe('Felt great')
+    expect((await markDone(habit.id, undefined, { note: 'Even better' })).body.habit.period.note).toBe('Even better')
+    expect((await markDone(habit.id, undefined, { note: 'x'.repeat(501) })).status).toBe(400)
+  })
+
+  it('shows the current streak on each habit', async () => {
+    signInAs()
+    setNow('2027-01-13T18:00:00Z')
+    const habit = await createHabit({}, 'UTC')
+    await markDone(habit.id, 'UTC')
+    setNow('2027-01-14T18:00:00Z')
+    await markDone(habit.id, 'UTC')
+
+    expect((await listHabits('UTC')).body.habits[0].period).toMatchObject({ done: true, streak: 2 })
+  })
+
   it('undoes today', async () => {
     signInAs()
     const habit = await createHabit()
@@ -34,10 +55,10 @@ describe('marking done', () => {
     await markDone(habit.id, DENVER)
 
     setNow('2027-01-15T06:59:00Z') // 11:59 PM Jan 14 in Denver, already Jan 15 in UTC
-    expect((await listHabits(DENVER)).body.habits[0].period).toEqual({ start: '2027-01-14', done: true })
+    expect((await listHabits(DENVER)).body.habits[0].period).toMatchObject({ start: '2027-01-14', done: true })
 
     setNow('2027-01-15T07:00:00Z') // midnight in Denver
-    expect((await listHabits(DENVER)).body.habits[0].period).toEqual({ start: '2027-01-15', done: false })
+    expect((await listHabits(DENVER)).body.habits[0].period).toMatchObject({ start: '2027-01-15', done: false })
   })
 
   it('keeps a weekly habit done until Monday', async () => {
@@ -59,7 +80,7 @@ describe('marking done', () => {
     await markDone(habit.id, DENVER)
 
     // Same instant, phone now set to Tokyo: it's a new day there.
-    expect((await listHabits('Asia/Tokyo')).body.habits[0].period).toEqual({ start: '2027-01-15', done: false })
+    expect((await listHabits('Asia/Tokyo')).body.habits[0].period).toMatchObject({ start: '2027-01-15', done: false })
   })
 
   it('takes no check-ins on a paused or archived habit', async () => {
@@ -81,7 +102,7 @@ describe('marking done', () => {
 
     const res = await request({ method: 'PUT', path: `/habits/${habit.id}`, body: { cycle: 'weekly' } })
 
-    expect(res.body.habit.period).toEqual({ start: '2027-01-11', done: true })
+    expect(res.body.habit.period).toMatchObject({ start: '2027-01-11', done: true })
     expect((await undoDone(habit.id, 'UTC')).body.habit.period.done).toBe(false)
   })
 })

@@ -25,7 +25,8 @@ export async function createHabit(overrides, timezone) {
   return res.body.habit
 }
 
-export const markDone = (id, timezone) => request({ method: 'PUT', path: `/habits/${id}/done`, headers: authHeaders(timezone) })
+export const markDone = (id, timezone, body) =>
+  request({ method: 'PUT', path: `/habits/${id}/done`, headers: authHeaders(timezone), body })
 export const undoDone = (id, timezone) => request({ method: 'DELETE', path: `/habits/${id}/done`, headers: authHeaders(timezone) })
 export const listHabits = (timezone) => request({ path: '/habits', headers: authHeaders(timezone) })
 

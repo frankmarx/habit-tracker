@@ -4,7 +4,7 @@
 //   GET    /habits/:id            one habit
 //   PUT    /habits/:id            edit any of title, description, icon, cycle, status
 //   DELETE /habits/:id            delete it and its history
-//   PUT    /habits/:id/done       mark done for the current period
+//   PUT    /habits/:id/done       mark done for the current period, optional { note }
 //   DELETE /habits/:id/done       undo that
 // Shapes: docs/reference/api.md.
 
@@ -13,6 +13,7 @@ import { setDone } from '../habits/completions.mjs'
 import { checkHabitInput } from '../habits/habitInput.mjs'
 import { createHabit, deleteHabit, getHabit, listHabits, updateHabit } from '../habits/habits.mjs'
 import { parseBody } from '../lib/requestBody.mjs'
+import { NOTE_MAX } from '../habits/habitOptions.mjs'
 
 const notFound = { statusCode: 404, body: { error: 'Habit not found' } }
 
@@ -56,9 +57,13 @@ export async function handleDeleteHabit({ headers, habitId }) {
   return (await deleteHabit(user, habitId)) ? { statusCode: 204, body: null } : notFound
 }
 
-export async function handleSetDone({ headers, habitId, done }) {
+export async function handleSetDone({ headers, habitId, done, rawBody }) {
   const { user, error } = await signedInUser(headers)
   if (error) return error
-  const result = await setDone(user, habitId, done)
+  const { body, error: bodyError } = parseBody(rawBody)
+  if (bodyError) return bodyError
+  const note = typeof body.note === 'string' ? body.note.trim() : ''
+  if (note.length > NOTE_MAX) return { statusCode: 400, body: { error: `Keep the note under ${NOTE_MAX} characters` } }
+  const result = await setDone(user, habitId, done, { note: note || null })
   return result.error ?? { statusCode: 200, body: { habit: result.habit } }
 }

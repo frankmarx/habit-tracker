@@ -3,7 +3,7 @@
 //   GET  /me                        name, email, saved time zone
 //   GET  /habits, POST /habits      list, create
 //   GET|PUT|DELETE /habits/:id      read, edit, delete
-//   PUT|DELETE /habits/:id/done     mark done / undo for the current period
+//   PUT|DELETE /habits/:id/done     mark done (optional note) / undo for the current period
 //   GET  /stats                     streaks, rates, history
 // Request and answer shapes: docs/reference/api.md.
 //
@@ -71,7 +71,7 @@ function route({ method, path, headers, rawBody }) {
     if (method === 'DELETE') return handleDeleteHabit({ headers, habitId })
   }
   if (habitId && action === 'done') {
-    if (method === 'PUT') return handleSetDone({ headers, habitId, done: true })
+    if (method === 'PUT') return handleSetDone({ headers, habitId, done: true, rawBody })
     if (method === 'DELETE') return handleSetDone({ headers, habitId, done: false })
   }
   return { statusCode: 404, body: { error: 'Not found' } }

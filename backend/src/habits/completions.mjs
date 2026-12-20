@@ -9,7 +9,9 @@ import { findHabitRow, getHabit } from './habits.mjs'
 import { currentPeriod, periodOf, shiftPeriod } from './periods.mjs'
 
 // { habit } after the change, or { error } to send as the response.
-export async function setDone(user, habitId, done, now = new Date()) {
+// note (done only): saved on the check-in; marking done again with a note
+// replaces it, without one keeps the old note.
+export async function setDone(user, habitId, done, { note = null, now = new Date() } = {}) {
   const row = await findHabitRow(user, habitId)
   if (!row) return { error: { statusCode: 404, body: { error: 'Habit not found' } } }
   if (row.status !== 'active') {
@@ -19,8 +21,11 @@ export async function setDone(user, habitId, done, now = new Date()) {
   const db = await getDb()
   const start = currentPeriod(row.cycle, user.timezone, now)
   if (done) {
-    // A second tap (or a retry) for the same period changes nothing.
-    await db.insert(habitEvents).values({ habitId: row.id, periodStart: start }).onConflictDoNothing()
+    // A second tap (or a retry) for the same period adds nothing.
+    const insert = db.insert(habitEvents).values({ habitId: row.id, periodStart: start, note })
+    await (note
+      ? insert.onConflictDoUpdate({ target: [habitEvents.habitId, habitEvents.periodStart], set: { note } })
+      : insert.onConflictDoNothing())
   } else {
     // Undo every check-in that counts for this period (more than one only
     // when the habit's cycle was changed during it).

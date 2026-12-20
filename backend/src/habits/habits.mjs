@@ -2,10 +2,11 @@
 // current period (done or not). Every query is scoped to the user, so one
 // user can never read or change another's habit.
 
-import { and, asc, eq, gte, inArray } from 'drizzle-orm'
+import { and, asc, eq, inArray } from 'drizzle-orm'
 import { getDb } from '../db/client.mjs'
 import { habitEvents, habits } from '../db/schema.mjs'
-import { addDays, currentPeriod, localDate, periodOf } from './periods.mjs'
+import { currentPeriod, periodOf } from './periods.mjs'
+import { habitStats } from '../stats/streaks.mjs'
 
 // What the app gets for each habit.
 export function toHabit(row, period) {
@@ -18,27 +19,33 @@ export function toHabit(row, period) {
     status: row.status,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
-    period, // { start: 'YYYY-MM-DD', done: true|false }
+    period, // { start: 'YYYY-MM-DD', done, note, streak }
   }
 }
 
-// Current period and whether it's done, for each habit. An event counts for
-// the period that contains its period_start under the habit's cycle now, so
-// switching a habit from daily to weekly keeps this week's check-ins.
+// Current period, whether it's done (and its note), and the current streak,
+// for each habit. An event counts for the period that contains its
+// period_start under the habit's cycle now, so switching a habit from daily
+// to weekly keeps this week's check-ins.
 async function withPeriods(rows, timezone, now) {
   if (rows.length === 0) return []
   const db = await getDb()
-  // No period is longer than 31 days, so older events can't be current.
-  const since = addDays(localDate(now, timezone), -31)
   const events = await db
-    .select({ habitId: habitEvents.habitId, periodStart: habitEvents.periodStart })
+    .select({ habitId: habitEvents.habitId, periodStart: habitEvents.periodStart, note: habitEvents.note })
     .from(habitEvents)
-    .where(and(inArray(habitEvents.habitId, rows.map((r) => r.id)), gte(habitEvents.periodStart, since)))
+    .where(inArray(habitEvents.habitId, rows.map((r) => r.id)))
 
   return rows.map((row) => {
     const start = currentPeriod(row.cycle, timezone, now)
-    const done = events.some((e) => e.habitId === row.id && periodOf(e.periodStart, row.cycle) === start)
-    return toHabit(row, { start, done })
+    const own = events.filter((e) => e.habitId === row.id)
+    const current = own.filter((e) => periodOf(e.periodStart, row.cycle) === start)
+    const { currentStreak } = habitStats(row, own.map((e) => e.periodStart), timezone, now)
+    return toHabit(row, {
+      start,
+      done: current.length > 0,
+      note: current.find((e) => e.note)?.note ?? null,
+      streak: currentStreak,
+    })
   })
 }
 

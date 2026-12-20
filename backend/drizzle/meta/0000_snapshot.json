@@ -1,5 +1,5 @@
 {
-  "id": "6fcde71d-802d-4ce1-a65e-7353d96aa7cf",
+  "id": "9a868136-0887-4c47-8e6d-8a6a5d8b89ee",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -33,6 +33,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {

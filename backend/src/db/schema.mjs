@@ -51,7 +51,8 @@ export const habits = pgTable(
 // One row each time a habit is completed. period_start is the first local
 // day of the period it counts for (that day, that week's Monday, or the 1st
 // of the month), in the user's time zone at the time. One completion per
-// period: the unique index makes a second tap a no-op.
+// period: the unique index makes a second tap a no-op (it only updates
+// the note).
 export const habitEvents = pgTable(
   'habit_events',
   {
@@ -61,6 +62,7 @@ export const habitEvents = pgTable(
       .references(() => habits.id, { onDelete: 'cascade' }),
     periodStart: date('period_start').notNull(), // 'YYYY-MM-DD'
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull().defaultNow(),
+    note: text('note'), // optional, added from the "Add note" popup
   },
   (table) => [uniqueIndex('habit_events_habit_period_idx').on(table.habitId, table.periodStart)],
 )
